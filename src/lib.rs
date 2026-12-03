@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-apturl — apt:// URL handler.
 //!
 //! Provides parsing, validation, and resolution for `apt:` and `apt+http:`
 //! uniform resource identifiers across SigmaOS desktops.
 //!
-//! Inspired by Omarchy's minimalist protocol handling, Hyprland's strict IPC guarantees,
+//! SigmaOS-native component's minimalist protocol handling, Hyprland's strict IPC guarantees,
 //! and the Catppuccin Mocha aesthetic of calm, structured clarity.
 //!
 //! Guarantees: strict URL syntax checking, query parameter isolation, pure `std`, zero `unsafe`.
