@@ -28,7 +28,9 @@ pub enum AptUrlError {
 impl fmt::Display for AptUrlError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::InvalidScheme(s) => write!(f, "unsupported scheme: '{s}', expected 'apt' or 'apt+http'"),
+            Self::InvalidScheme(s) => {
+                write!(f, "unsupported scheme: '{s}', expected 'apt' or 'apt+http'")
+            }
             Self::EmptyPackageList => write!(f, "url contains no package targets"),
             Self::InvalidPackageName(pkg) => write!(f, "invalid Debian package name: '{pkg}'"),
             Self::InvalidParameter(p) => write!(f, "invalid query parameter: '{p}'"),
@@ -80,7 +82,8 @@ fn is_valid_debian_pkg_name(name: &str) -> bool {
     if !first.is_ascii_alphanumeric() {
         return false;
     }
-    name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '+' || c == '-' || c == '.')
+    name.chars()
+        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '+' || c == '-' || c == '.')
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -156,7 +159,11 @@ impl AptUrlRequest {
                         "upgrade" => action = InstallAction::Upgrade,
                         "reinstall" => action = InstallAction::Reinstall,
                         "install" | "" => action = InstallAction::Install,
-                        other => return Err(AptUrlError::InvalidParameter(format!("unknown action '{other}'"))),
+                        other => {
+                            return Err(AptUrlError::InvalidParameter(format!(
+                                "unknown action '{other}'"
+                            )))
+                        }
                     },
                     "confirm" => auto_confirm = v == "auto" || v == "1" || v == "true",
                     other => {
@@ -316,7 +323,8 @@ mod tests {
     fn builder_creates_valid_request() {
         // Arrange
         let builder = AptUrlBuilder::new()
-            .add_package("tmux").unwrap()
+            .add_package("tmux")
+            .unwrap()
             .action(InstallAction::Reinstall)
             .auto_confirm(true);
         // Act
@@ -331,7 +339,8 @@ mod tests {
     fn to_apt_command_generation() {
         // Arrange
         let req = AptUrlBuilder::new()
-            .add_package("btop").unwrap()
+            .add_package("btop")
+            .unwrap()
             .auto_confirm(true)
             .build()
             .unwrap();
