@@ -186,7 +186,12 @@ impl AptUrlRequest {
         let mut cmd = vec!["apt-get".to_string()];
         match self.action {
             InstallAction::Install => cmd.push("install".to_string()),
-            InstallAction::Upgrade => cmd.push("install".to_string()),
+            // upgrade must not install absent packages — Debian's
+            // apt-get --only-upgrade restricts to already-installed ones.
+            InstallAction::Upgrade => {
+                cmd.push("install".to_string());
+                cmd.push("--only-upgrade".to_string());
+            }
             InstallAction::Reinstall => {
                 cmd.push("install".to_string());
                 cmd.push("--reinstall".to_string());
@@ -348,6 +353,16 @@ mod tests {
         let cmd = req.to_apt_command();
         // Assert
         assert_eq!(cmd, vec!["apt-get", "install", "-y", "btop"]);
+
+        // upgrade must not install absent packages
+        let up = AptUrlBuilder::new()
+            .add_package("btop")
+            .unwrap()
+            .action(InstallAction::Upgrade)
+            .build()
+            .unwrap()
+            .to_apt_command();
+        assert_eq!(up, vec!["apt-get", "install", "--only-upgrade", "btop"]);
     }
 
     #[test]
