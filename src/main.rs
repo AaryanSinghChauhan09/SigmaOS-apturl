@@ -9,20 +9,25 @@ use std::process::{exit, Command};
 
 use sigmaos_apturl::AptUrlRequest;
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: apturl [--yes] [--dry-run] <apt-url>\n\
+const USAGE: &str = "usage: apturl [--yes] [--dry-run] <apt-url>\n\
          \n\
          Parses an apt:/apt+http(s): URL and prints the apt-get\n\
-         command it resolves to. Pass --yes to execute it."
-    );
-    exit(2);
+         command it resolves to. Pass --yes to execute it.";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
+    std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        usage();
+        help();
     }
     let mut yes = false;
     let mut dry_run = false;
