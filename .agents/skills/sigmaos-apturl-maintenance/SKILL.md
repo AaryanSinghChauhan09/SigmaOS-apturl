@@ -1,6 +1,6 @@
 ---
 name: sigmaos-apturl-maintenance
-description: Maintain SigmaOS-apturl (system): apt:// URL handler
+description: "Maintain SigmaOS-apturl (system): apt:// URL handler"
 ---
 
 # SigmaOS-apturl Maintenance & Parity Skill
