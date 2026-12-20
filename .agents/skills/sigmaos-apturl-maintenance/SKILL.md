@@ -16,7 +16,7 @@ Use this skill whenever modifying `SigmaOS-apturl` code, tests, manifests, or do
 | **Description** | apt:// URL handler |
 | **Version** | 0.1.0 |
 | **Kind** | component |
-| **Category** | Utilities |
+| **Category** | Package Management |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not recorded |
@@ -44,9 +44,11 @@ Use this skill whenever modifying `SigmaOS-apturl` code, tests, manifests, or do
 
 ### 3.2 Component-Specific Rules
 
-### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
-
+### Package Manager-Specific Rules
+- **Transaction Safety:** All install/remove/upgrade operations are atomic or rollback-safe.
+- **Backend Isolation:** APT, pacman-compatible, and memory adapters isolated behind `PackageBackend`.
+- **Argument Vectors:** Invoke system tools with argument vectors; never build shell commands from package names.
+- **Validation:** Validate package selectors before process execution; insert `--` option terminator before user-controlled args.
 
 ### 3.3 Build & Test Commands
 
@@ -60,7 +62,13 @@ Compare this component against open-source operating system equivalents. Never s
 
 | Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
 |---------------|-------------------|----------------|-----|--------|
-| GNU coreutils | CLI utilities | Multiple repos exist | `--json` output, deterministic exit codes | Add `--json` to all CLI tools |
+| dpkg 1.22 / apt 2.x (Debian trixie) | deb822 sources, .deb archive handling, package database | SigmaOS-dpkg, SigmaOS-apt exist | Differential test parity with dpkg 1.22 / apt 2.x | Maintain per-release dpkg/apt differential test parity |
+| debconf (Debian) | Frontend/backend wire protocol, selections store, question database | SigmaOS-debconf exists | template expansion + gettext integration | Complete debconf template expansion and gettext support |
+| mmdebstrap (Debian) | Debian-compatible rootfs bootstrap, cross-arch QEMU staging | SigmaOS-mmdebstrap exists | Live package installation in isolated disposable environment | Verify live package installation in disposable environment |
+| debian-installer / d-i (Debian) | Preseed unattended install, UEFI+BIOS, LUKS2 encryption | SigmaOS-live-installer exists | Full debian-installer parity for preseed and partitioning | Add LUKS2, UEFI+BIOS, and full preseed support |
+| live-build (Debian) | Reproducible live ISO build with SOURCE_DATE_EPOCH | SigmaOS-ISO exists | Deterministic squashfs/xorriso output, snapshot.debian.org pinning | Enforce reproducible builds with pinned timestamps |
+| pacman/libalpm (Arch) | Package install/remove, dependency resolution | SigmaOS-packages exists | Deterministic dependency planning | Complete dependency solver |
+| nix/nixpkgs | Declarative package manifests | Planned | No locked-input reproducible builds | Enforce locked inputs |
 
 ## 5. Verification Gate (before any commit)
 
