@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-apturl` code, tests, manifests, or do
 | **Category** | Package Management |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | None declared |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — apturl CLI/library present; faithful-port audit pending
+- **Maturity:** Functional; pre-parity-audit
+- **Test Evidence:** 22 cargo tests; differential parity vs installed apt reference tooling not yet audited (tracked in wiki REMAINING_WORK.md)
+- **Next Milestone:** Audit/differential-verify against the installed apt-family reference, then port gaps
+- **CI Workflows:** .github/workflows/ci.yml
+- **Git State:** `main` @ d2f38f7 (uncommitted changes present)
 
 ## 3. Rules & Guidelines
 
