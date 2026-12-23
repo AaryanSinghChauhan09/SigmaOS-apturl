@@ -65,6 +65,20 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Enforce cryptographic signature + SHA-256/BLAKE3 manifest verification across all build and install pipelines.
 3. Wire reproducible chroot/container builds and QEMU boot/install smoke tests into CI.
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+This component is part of the Debian `apt`/`dpkg` toolchain family that
+the trixie edition runs natively:
+
+1. **Parity target** — differential-test behavior against Debian trixie
+   `apt`/`dpkg` on point releases; keep exit codes, stderr text, and
+   deb822 handling faithful to the reference implementation.
+2. **Signed publish** — package via `SigmaOS-pkgs-deb` (`trixie-sigmaos`
+   suite) with maintainer signing (`SIGMAOS_DEB_SIGN_KEY` secret).
+3. **Installed-system verification** — `apt install sigmaos-*` on a clean
+   trixie system plus `piuparts`/`lintian` gates before claiming
+   production readiness.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
